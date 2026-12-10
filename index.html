@@ -107,16 +107,25 @@
     .letter h1 {
       font-family: 'Dancing Script', cursive;
       font-size: 40px;
-      color: #c2577a;
+      color: #5a3e4b;
       margin-bottom: 20px;
       font-weight: 600;
     }
     .letter p { margin-bottom: 16px; }
 
+    .foto {
+      width: 100%;
+      border: 8px solid white;
+      border-radius: 6px;
+      box-shadow: 0 10px 25px rgba(150, 60, 90, 0.25);
+      transform: rotate(-2deg);
+      margin: 0 0 26px;
+    }
+
     .signature {
       font-family: 'Dancing Script', cursive;
       font-size: 30px;
-      color: #c2577a;
+      color: #000000;
       text-align: right;
       margin-top: 24px;
     }
@@ -127,7 +136,7 @@
       padding: 14px 30px;
       border: none;
       border-radius: 50px;
-      background: #e8899c;
+      background: #490b0b;
       color: white;
       font-family: 'Quicksand', sans-serif;
       font-size: 17px;
@@ -138,13 +147,39 @@
     }
     .btn:hover { transform: scale(1.06); background: #d9708a; }
 
+    .gato {
+      display: none;
+      width: 220px;
+      max-width: 75%;
+      margin: 30px auto 0;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(150, 60, 90, 0.2);
+    }
+    .gato.aparece {
+      display: block;
+      animation: pop 0.5s ease;
+    }
+    @keyframes pop {
+      0%   { transform: scale(0); }
+      70%  { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+
     .final {
       display: none;
       text-align: center;
       font-family: 'Dancing Script', cursive;
       font-size: 30px;
-      color: #c2577a;
+      color: #000000;
       margin-top: 22px;
+    }
+
+    .gif {
+      display: block;
+      width: 280px;
+      max-width: 90%;
+      margin: 10px auto 0;
+      mix-blend-mode: multiply;
     }
 
     /* ---------- Corazones ---------- */
@@ -178,20 +213,26 @@
   </div>
 
   <div class="letter" id="letter">
-    <h1>Para ti, [Nombre] 🤍</h1>
+    <h1>Para Paula 🤍</h1>
 
-    <p>Hoy no fui la persona que mereces, y lo sé. Mi actitud estuvo fuera de lugar y no tenías por qué recibirla. No hay excusa que lo justifique.</p>
+    <img src="nosotros.jpg" alt="Nosotros" class="foto">
 
-    <p>[Aquí cuenta con tus palabras qué pasó y qué entiendes que hiciste mal. Ser específico es lo que más se siente sincero.]</p>
+    <p>Hoy no fui la persona que mereces, y lo sé, mi actitud estuvo fuera de lugar, no tenías por qué recibirla y no hay excusa que lo justifique.</p>
+
+    <p>No quiero que pienses que no te amo, porque es lo que más siento. Solo quiero que sepas que estoy dispuesto a hacer las cosas bien y a mejorar.</p>
 
     <p>Me importas muchísimo, y lo último que quiero es que te sientas mal por algo que yo causé. Voy a esforzarme por manejar mejor las cosas, por escucharte más y por hablarte con el cariño que te mereces siempre, no solo cuando todo está bien.</p>
 
     <p>Gracias por tu paciencia y por todo lo que eres conmigo. Te quiero más de lo que a veces sé demostrar.</p>
 
-    <p class="signature">Con todo mi amor,<br>[Tu nombre]</p>
+    <p class="signature">Con todo mi amor,<br>Sergio</p>
 
-    <button class="btn" id="hugBtn">¿Me das un abrazo? 🥺</button>
-    <p class="final" id="final">Te amo muchísimo ❤️</p>
+    <button class="btn" id="hugBtn">¿Me perd0n as? 🥺</button>
+    <img src="gato.jpg" alt="meperd0nas" class="gato" id="gato">
+    <div class="final" id="final">
+      Te amo con todas las fuerzas de mi corazón - 1
+      <img src="corazon.gif" alt="corazón" class="gif">
+    </div>
   </div>
 
   <script>
@@ -208,7 +249,7 @@
       }, 800);
     }, { once: true });
 
-    const icons = ['❤', '💕', '💗', '🤍', '💖'];
+    const icons = ['💛', '💕', '💗', '🤍', '💖'];
     function heart() {
       const h = document.createElement('span');
       h.className = 'heart';
@@ -224,6 +265,7 @@
     document.getElementById('hugBtn').addEventListener('click', (e) => {
       for (let i = 0; i < 35; i++) setTimeout(heart, i * 60);
       e.target.style.display = 'none';
+      document.getElementById('gato').classList.add('aparece');
       document.getElementById('final').style.display = 'block';
     });
   </script>
